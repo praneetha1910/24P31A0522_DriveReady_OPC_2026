@@ -1,0 +1,213 @@
+2026-12-02 10:45:45,820 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:45:45,828 supervisor -> sales (Customer asks about delivery)
+2026-12-02 10:45:46,353 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:45:47,338 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:45:48,014 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-02 10:49:09,092 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:49:09,108 supervisor -> sales (Customer asks about delivery)
+2026-12-02 10:49:09,594 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:49:10,176 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:49:10,634 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:49:10,634 sales: order=None
+2026-12-02 10:49:10,641 supervisor -> FINISH (customer answered)
+2026-12-02 10:49:34,993 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:49:34,993 supervisor -> sales (Customer wants to place an order)
+2026-12-02 10:49:35,502 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:49:36,309 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:49:37,453 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:49:37,455 error
+Traceback (most recent call last):
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\pydantic.py", line 28, in _parse_obj
+    return self.pydantic_object.model_validate(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 3 validation errors for OrderCheck
+order.item
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...: 2}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+order.qty
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...: 2}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+order.eggless
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...: 2}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\laksh\Desktop\ai-first-class\app.py", line 54, in <module>
+    result = graph.invoke(
+             ^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\pregel\main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\pregel\main.py", line 3086, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\Desktop\ai-first-class\agents.py", line 86, in sales
+    check = checker.invoke([
+            ^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\runnables\base.py", line 3481, in invoke
+    input_ = context.run(step.invoke, input_, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\base.py", line 211, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\runnables\base.py", line 2362, in _call_with_config
+    context.run(
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\runnables\config.py", line 526, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\base.py", line 212, in <lambda>
+    lambda inner_input: self.parse_result(
+                        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\pydantic.py", line 79, in parse_result
+    return self._parse_obj(json_object)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\pydantic.py", line 37, in _parse_obj
+    raise self._parser_exception(e, obj) from e
+langchain_core.exceptions.OutputParserException: Failed to parse OrderCheck from completion {"complete": true, "order": {"name": "Ravi", "items": [{"name": "eggless plum cake", "quantity": 2}], "date": "24 Dec"}}. Got: 3 validation errors for OrderCheck
+order.item
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...: 2}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+order.qty
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...: 2}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+order.eggless
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...: 2}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE 
+During task with name 'sales' and id '72832c7a-d60f-d0a3-c54b-d747e7b26b51'
+2026-12-02 10:54:48,040 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:54:48,058 supervisor -> sales (Customer wants to order)
+2026-12-02 10:54:48,749 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:54:49,394 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:54:50,301 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:54:50,301 error
+Traceback (most recent call last):
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\pydantic.py", line 28, in _parse_obj
+    return self.pydantic_object.model_validate(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 3 validation errors for OrderCheck
+order.item
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...s']}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+order.qty
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...s']}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+order.eggless
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...s']}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\laksh\Desktop\ai-first-class\app.py", line 54, in <module>
+    result = graph.invoke(
+             ^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\pregel\main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\pregel\main.py", line 3086, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\Desktop\ai-first-class\agents.py", line 86, in sales
+    check = checker.invoke([
+            ^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\runnables\base.py", line 3481, in invoke
+    input_ = context.run(step.invoke, input_, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\base.py", line 211, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\runnables\base.py", line 2362, in _call_with_config
+    context.run(
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\runnables\config.py", line 526, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\base.py", line 212, in <lambda>
+    lambda inner_input: self.parse_result(
+                        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\pydantic.py", line 79, in parse_result
+    return self._parse_obj(json_object)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laksh\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_core\output_parsers\pydantic.py", line 37, in _parse_obj
+    raise self._parser_exception(e, obj) from e
+langchain_core.exceptions.OutputParserException: Failed to parse OrderCheck from completion {"complete": true, "order": {"name": "Ravi", "items": [{"name": "plum cake", "quantity": 2, "attributes": ["eggless"]}], "date": "24 Dec"}}. Got: 3 validation errors for OrderCheck
+order.item
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...s']}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+order.qty
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...s']}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+order.eggless
+  Field required [type=missing, input_value={'name': 'Ravi', 'items':...s']}], 'date': '24 Dec'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE 
+During task with name 'sales' and id '2369061b-8c4f-fb63-648b-6606d9c5ad9b'
+2026-12-02 10:56:59,847 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:56:59,867 supervisor -> sales (Customer wants to place an order)
+2026-12-02 10:57:00,515 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:57:01,230 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:57:02,033 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:57:02,036 sales: order={'name': 'Ravi', 'item': 'plum cake', 'qty': 2, 'date': '2026-12-24', 'eggless': True, 'total': 1000}
+2026-12-02 10:57:02,772 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:57:02,772 supervisor -> operations (Order is complete and pending processing)
+2026-12-02 10:57:46,556 owner_approval: approved=True
+2026-12-02 10:57:46,556 operations: saved and invoiced Rs 1000
+2026-12-02 10:57:46,556 supervisor -> FINISH (order handled)
+2026-12-02 10:58:08,152 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:58:08,167 supervisor -> sales (Customer wants to place an order)
+2026-12-02 10:58:08,826 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:58:09,328 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:58:10,110 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:58:10,114 sales: order={'name': 'Priya', 'item': 'chocolate cake', 'qty': 1, 'date': '26 Dec', 'eggless': False, 'total': 650}
+2026-12-02 10:58:10,874 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 10:58:10,881 supervisor -> operations (Order is complete and pending processing)
+2026-12-02 10:58:12,534 owner_approval: approved=False
+2026-12-02 10:58:12,534 decline: owner said no
+2026-12-02 10:58:12,534 supervisor -> FINISH (order handled)
+2026-12-02 11:00:19,587 supervisor -> sales (Customer wants to place an order)
+2026-12-02 11:00:21,774 sales: order=None
+2026-12-02 11:00:21,779 supervisor -> FINISH (customer answered)
+2026-12-02 11:01:55,693 supervisor -> sales (Customer wants to place an order)
+2026-12-02 11:01:57,370 Order checker result: {'complete': True, 'order': {'name': 'Priya', 'item': 'chocolate cake', 'qty': 1, 'date': '26 Dec', 'eggless': False}}
+2026-12-02 11:01:57,371 sales: order={'name': 'Priya', 'item': 'chocolate cake', 'qty': 1, 'date': '26 Dec', 'eggless': False, 'total': 650}
+2026-12-02 11:01:58,212 supervisor -> operations (Complete order pending processing)
+2026-12-02 11:02:01,617 owner_approval: approved=True
+2026-12-02 11:02:01,617 operations: saved and invoiced Rs 650
+2026-12-02 11:02:01,632 supervisor -> FINISH (order handled)
+2026-12-02 11:05:03,117 supervisor -> sales (Customer wants to place an order)
+2026-12-02 11:05:05,065 Order checker result: {'complete': True, 'order': {'name': 'Priya', 'item': 'chocolate cake', 'qty': 1, 'date': '26 Dec', 'eggless': True}}
+2026-12-02 11:05:05,065 sales: order={'name': 'Priya', 'item': 'chocolate cake', 'qty': 1, 'date': '26 Dec', 'eggless': True, 'total': 650}
+2026-12-02 11:05:05,578 supervisor -> operations (Order exists and needs processing)
+2026-12-02 11:05:07,754 owner_approval: approved=True
+2026-12-02 11:05:07,754 operations: saved and invoiced Rs 650
+2026-12-02 11:05:07,754 supervisor -> FINISH (order handled)

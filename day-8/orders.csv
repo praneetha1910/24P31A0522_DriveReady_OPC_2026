@@ -1,0 +1,9 @@
+name,item,qty,date,eggless,total
+Ravi,plum cake,2,24 December,True,1000
+Priya,chocolate cake,1,25 December,False,650
+Ravi,cappuccino,2,24 December,False,300
+Ravi,cappuccino,2,24 December,False,300
+Priya,mexican pizza,2,25 December,False,640
+Ravi,plum cake,2,2026-12-24,True,1000
+Priya,chocolate cake,1,26 Dec,False,650
+Priya,chocolate cake,1,26 Dec,True,650
